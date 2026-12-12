@@ -1,0 +1,703 @@
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ff8c00">
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#ff8c00">
+
+<meta name="mobile-web-app-capable" content="yes">
+
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Luchenza Super Sport</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #ffffff;
+    color: #000000;
+}
+
+header {
+    background: #ff8c00;
+    color: white;
+    padding: 22px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 23px;
+}
+
+header p {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.container {
+    padding: 20px;
+}
+
+.live {
+    color: #ff4500;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.player {
+    background: #111;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.player video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.placeholder {
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.placeholder span {
+    font-size: 45px;
+}
+
+h2 {
+    margin-top: 22px;
+    font-size: 21px;
+}
+
+.description {
+    color: #666;
+    margin-top: 10px;
+    line-height: 1.5;
+}
+
+.status {
+    background: #fff3e0;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    color: #b45b00;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #888;
+    font-size: 12px;
+}
+  .status {
+    background: #fff3e0;
+    padding: 16px;
+    border-radius: 12px;
+    margin-top: 20px;
+}
+
+.status-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.dot {
+    width: 10px;
+    height: 10px;
+    background: orange;
+    border-radius: 50%;
+}
+
+.retry-btn {
+    background: #ff8c00;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    margin-top: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#splashScreen {
+    position: fixed;
+    inset: 0;
+    background: white;
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.splash-content {
+    width: 100%;
+    padding: 25px;
+}
+
+.splash-logo {
+    width: 110px;
+    height: 110px;
+    background: #ff8c00;
+    border-radius: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto auto 25px;
+    box-shadow: 0 8px 25px #ffcc80;
+}
+
+.splash-logo span {
+    color: white;
+    font-size: 42px;
+    font-weight: bold;
+}
+
+.splash-content h1 {
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.splash-content h2 {
+    color: #ff8c00;
+    margin-top: 5px;
+    font-size: 22px;
+}
+
+.splash-content p {
+    margin-top: 12px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #777;
+}
+
+.loading-bar {
+    width: 170px;
+    height: 5px;
+    background: #eee;
+    border-radius: 10px;
+    margin: 35px auto;
+    overflow: hidden;
+}
+
+.loading-progress {
+    height: 100%;
+    width: 0;
+    background: #ff8c00;
+    animation: loading 2.5s linear forwards;
+}
+
+@keyframes loading {
+    to {
+        width: 100%;
+    }
+}
+
+.splash-content small {
+    color: #999;
+    font-size: 10px;
+}
+.retry-btn:active {
+    background: #e67300;
+}
+  /* PROFESSIONAL VIDEO PLAYER */
+
+.player {
+    position: relative;
+    background: #000;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.player video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+}
+
+.fullscreen-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    background: #ff8c00;
+    color: white;
+    border: none;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.player:fullscreen {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+}
+
+.player:fullscreen video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    background: white;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 -3px 12px rgba(0,0,0,0.05);
+}
+
+.bottom-nav button {
+    border: none;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #555;
+    font-size: 12px;
+}
+
+.bottom-nav button span {
+    font-size: 22px;
+}
+
+.bottom-nav button:active {
+    color: #ff8c00;
+}
+
+body {
+    padding-bottom: 80px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 25px;
+    border-radius: 15px;
+    position: relative;
+}
+
+.close-btn {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 28px;
+}
+
+.modal-content h2 {
+    color: #ff8c00;
+    margin-bottom: 15px;
+}
+
+.modal-content p {
+    line-height: 1.6;
+    color: #555;
+}
+</style>
+</head>
+
+<body>
+<div id="splashScreen">
+
+    <div class="splash-content">
+
+        <div class="splash-logo">
+            <span>L</span>
+        </div>
+
+        <h1>LUCHENZA</h1>
+        <h2>SUPER SPORT</h2>
+
+        <p>YOUR HOME OF LIVE SPORTS</p>
+
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+
+        <small>POWERED BY KWATHU</small>
+
+    </div>
+
+</div>
+<header>
+    <h1>LUCHENZA</h1>
+    <p>YOUR HOME OF LIVE FOOTBALL MATCHES</p>
+</header>
+
+<div class="container">
+
+    <div class="live">● LIVE</div>
+
+    <div class="player" id="player">
+
+        <div class="placeholder">
+            <span>▶</span>
+            <p>Live football coming soon</p>
+        </div>
+
+    </div>
+
+    <h2>Luchenza Super Sport</h2>
+
+    <p class="description">
+        Welcome to Luchenza Super Sport.
+        Enjoy live football matches broadcasting
+        wherever you are.
+    </p>
+
+    <div class="status">
+        <strong>STREAM STATUS</strong>
+        <p>Waiting for streaming connection.</p>
+    </div>
+
+</div>
+
+<footer>
+    © 2026 Luchenza Super Sport
+    <br>All Rights Reserved.
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+
+<script>
+const STREAM_URL = "";
+
+const playerContainer = document.getElementById("player");
+
+function startStreaming() {
+
+    player.innerHTML = `
+        <video id="liveVideo"
+            controls
+            autoplay
+            playsinline>
+        </video>
+
+        <button class="fullscreen-btn"
+            onclick="toggleFullscreen()">
+            ⛶ FULLSCREEN
+        </button>
+    `;
+
+    const video = document.getElementById("liveVideo");
+
+    updateStatus(
+        "CONNECTING",
+        "Connecting to Luchenza Super Sport...",
+        "orange"
+    );
+
+    if (Hls.isSupported()) {
+
+        const hls = new Hls();
+
+        hls.loadSource(STREAM_URL);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.MANIFEST_PARSED, function() {
+
+            updateStatus(
+                "CONNECTED",
+                "Live broadcast is ready.",
+                "green"
+            );
+
+            video.play().catch(() => {});
+
+        });
+
+        hls.on(Hls.Events.ERROR, function(event, data) {
+
+            if (data.fatal) {
+
+                updateStatus(
+                    "STREAM ERROR",
+                    "Unable to connect. Please retry.",
+                    "red"
+                );
+
+                hls.destroy();
+            }
+
+        });
+
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+        video.src = STREAM_URL;
+
+    } else {
+
+        updateStatus(
+            "UNSUPPORTED",
+            "Your browser does not support this stream.",
+            "red"
+        );
+
+    }
+}
+
+async function toggleFullscreen() {
+
+    const videoPlayer = document.getElementById("player");
+
+    try {
+
+        if (!document.fullscreenElement) {
+
+            await videoPlayer.requestFullscreen();
+
+            if (screen.orientation &&
+                screen.orientation.lock) {
+
+                await screen.orientation.lock("landscape")
+                    .catch(() => {});
+
+            }
+
+        } else {
+
+            await document.exitFullscreen();
+
+            if (screen.orientation &&
+                screen.orientation.unlock) {
+
+                screen.orientation.unlock();
+
+            }
+
+        }
+
+    } catch (error) {
+
+        console.log("Fullscreen error:", error);
+
+    }
+}
+
+    playerContainer.innerHTML = `
+        <video id="liveVideo"
+        controls
+        autoplay
+        playsinline>
+        </video>
+    `;
+
+    const video = document.getElementById("liveVideo");
+
+    if (Hls.isSupported()) {
+
+        const hls = new Hls();
+
+        hls.loadSource(STREAM_URL);
+        hls.attachMedia(video);
+
+        hls.on(Hls.Events.MANIFEST_PARSED, function() {
+            video.play().catch(() => {});
+        });
+
+    } else if (video.canPlayType("application/vnd.apple.mpegurl")) {
+
+        video.src = STREAM_URL;
+
+    } else {
+
+        alert("Your browser does not support this stream.");
+
+    }
+}
+
+startStreaming();
+  
+window.addEventListener("load", function() {
+
+    setTimeout(function() {
+
+        const splash = document.getElementById("splashScreen");
+
+        splash.style.transition = "opacity 0.5s";
+        splash.style.opacity = "0";
+
+        setTimeout(function() {
+            splash.style.display = "none";
+        }, 500);
+
+    }, 2500);
+
+});
+</script>
+  <!-- BOTTOM NAVIGATION -->
+
+<nav class="bottom-nav">
+
+    <button onclick="goHome()">
+        <span>⌂</span>
+        <small>Home</small>
+    </button>
+
+    <button onclick="goLive()">
+        <span>📺</span>
+        <small>Live TV</small>
+    </button>
+
+    <button onclick="showAbout()">
+        <span>ⓘ</span>
+        <small>About</small>
+    </button>
+
+    <button onclick="showSettings()">
+        <span>⚙</span>
+        <small>Settings</small>
+    </button>
+
+</nav>
+
+<!-- INFORMATION MODAL -->
+
+<div id="appModal" class="modal">
+
+    <div class="modal-content">
+
+        <button class="close-btn" onclick="closeModal()">×</button>
+
+        <div id="modalContent"></div>
+
+    </div>
+
+</div>
+  <script>
+
+function goHome() {
+
+    closeModal();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+function goLive() {
+
+    closeModal();
+
+    document.getElementById("player").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function showAbout() {
+
+    document.getElementById("modalContent").innerHTML = `
+
+        <h2>About Us</h2>
+
+        <p>
+            Welcome to Luchenza Super Sport.
+        </p>
+
+        <p>
+            Your home of live sports broadcasting.
+        </p>
+
+        <p>
+            Enjoy our television service wherever you are.
+        </p>
+
+    `;
+
+    document.getElementById("appModal").style.display = "flex";
+
+}
+
+function showSettings() {
+
+    document.getElementById("modalContent").innerHTML = `
+
+        <h2>Settings</h2>
+
+        <p>Application: Luchenza Super Sport</p>
+
+        <p>Theme: White and Orange</p>
+
+        <p>Access: Free</p>
+
+        <p>Version: 1.0.0</p>
+
+    `;
+
+    document.getElementById("appModal").style.display = "flex";
+
+}
+
+function closeModal() {
+
+    document.getElementById("appModal").style.display = "none";
+
+}
+
+</script>
+  <script>
+
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", () => {
+
+        navigator.serviceWorker.register("./sw.js")
+        .then(() => {
+            console.log("Luchenza service worker registered");
+        })
+        .catch(error => {
+            console.log("Service worker error:", error);
+        });
+
+    });
+
+}
+
+</script>
+</body>
+</html>
