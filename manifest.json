@@ -1,0 +1,11 @@
+{
+  "name": "Luchenza Super Sport",
+  "short_name": "Luchenza TV",
+  "description": "Your Home of Live Sports",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ff8c00",
+  "orientation": "any",
+  "categories": ["sports", "entertainment"]
+}
